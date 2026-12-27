@@ -1,555 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<title>Son Fener: Idle RPG | Gizlilik Politikası</title>
-
-<style>
-:root {
-    color-scheme: dark;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    max-width: 850px;
-    margin: auto;
-    padding: 28px 20px 60px;
-    line-height: 1.75;
-    background: #10151d;
-    color: #e4e7ed;
-}
-
-h1 {
-    color: #f5e3b5;
-    font-size: clamp(1.65rem, 4vw, 2.3rem);
-    line-height: 1.3;
-}
-
-h2 {
-    color: #d9b76e;
-    font-size: 1.2rem;
-    margin-top: 30px;
-}
-
-.subtitle {
-    color: #b5a78b;
-    margin-top: -6px;
-}
-
-.lang-switch {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin: 26px 0;
-}
-
-button {
-    background: #222b36;
-    color: #e4e7ed;
-    border: 1px solid #65583e;
-    padding: 10px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 1rem;
-}
-
-button[aria-pressed="true"] {
-    background: #d9b76e;
-    color: #17130c;
-    border-color: #d9b76e;
-    font-weight: 700;
-}
-
-.container {
-    display: none;
-}
-
-.container.active {
-    display: block;
-}
-
-a {
-    color: #e8c77f;
-    overflow-wrap: anywhere;
-}
-
-footer {
-    border-top: 1px solid #3c3d42;
-    margin-top: 36px;
-    padding-top: 15px;
-    color: #b5a78b;
-    font-size: .9rem;
-}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Son Fener: Idle RPG · Gizlilik Politikası / Privacy Policy</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#142b39;--sea:#076454;--line:#dae5e5;--muted:#506674;--paper:#fff}
+body{margin:0;background:#f5f8f7;color:var(--ink);font:17px/1.67 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+main{width:min(850px,100% - 40px);margin:0 auto;padding:28px 0 64px}
+.top,.brand,.langs{display:flex;align-items:center}.top{justify-content:space-between;margin:0 0 23px;gap:15px}
+.brand{gap:11px;font-weight:700;font-size:16px;letter-spacing:-.02em}.brand svg{flex:none}
+.langs{flex:none;background:var(--paper);border-radius:12px;padding:4px;border:1px solid var(--line)}
+.langs label{font-size:14px;line-height:1.4;padding:8px 15px;font-weight:600;cursor:pointer;border-radius:8px;color:var(--sea)}
+.switch{position:absolute;width:1px;height:1px;opacity:0}
+#tr:checked~.top [for=tr],#en:checked~.top [for=en]{color:white;background:var(--sea)}
+#tr:focus-visible~.top [for=tr],#en:focus-visible~.top [for=en],a:focus-visible{outline:3px solid #d78519;outline-offset:3px}
+#tr:checked~.en,#en:checked~.tr{display:none}
+article{border-radius:24px;background:white;overflow:hidden;border:1px solid var(--line);box-shadow:0 12px 40px #16393e06;padding-bottom:20px}
+header{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,6vw,52px);background:linear-gradient(115deg,#0e2638,#074f48);color:white}
+header:after{content:"";position:absolute;right:-115px;top:-150px;width:320px;height:320px;border-radius:50%;border:1px solid #a3eedf3b;box-shadow:0 0 0 30px #75e7ce0d,0 0 0 65px #75e7ce0c,0 0 0 103px #75e7ce08;z-index:-1}
+.game{color:#a5f6db;font-size:18px;letter-spacing:-.01em;font-weight:650}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,53px);line-height:1.13;letter-spacing:-.045em;margin:13px 0 17px}h2{font-size:clamp(19px,3vw,23px);line-height:1.28;letter-spacing:-.025em}
+.date{font-size:14px;color:#def1ee;font-weight:500}
+p{color:#374e5c;margin-top:10px}p strong{color:var(--ink)}.intro,section{margin:0 clamp(24px,6vw,52px);padding:28px 0}.intro{font-size:1.08em;line-height:1.6}
+section{display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);break-inside:avoid}
+.num{background:#e5f5ef;color:var(--sea);font-size:14px;height:30px;line-height:30px;border-radius:8px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:560}
+@media(max-width:570px){body{font-size:16px}main{width:calc(100% - 24px);padding:17px 0 32px}.top{margin:0 2px 15px;gap:8px;flex-wrap:wrap}.brand{font-size:14px;gap:7px}.brand svg{width:30px;height:30px}.langs label{padding:7px 10px;font-size:13px}article{border-radius:17px;padding-bottom:5px}header{padding:28px 20px}.intro,section{margin:0 20px;padding:21px 0}.intro{font-size:16px}section{display:block;position:relative}h2{min-height:27px;padding-left:38px}.num{width:29px;height:25px;line-height:25px;font-size:12px;position:absolute;top:21px}.game{font-size:16px}}
+@media print{body{font-size:11pt;background:white}main{width:100%;padding:0}article{border:0;box-shadow:none}.langs,.brand svg,header:after,.switch{display:none}header,.game,.date,p,a{color:black;background:white}header{padding:0}.intro,section{margin:0;padding:14px 0}h1{font-size:24pt}h2{font-size:14pt}}
 </style>
-
-<script>
-const gameName = "Son Fener: Idle RPG";
-const storageKey = "son-fener-privacy-language";
-
-const labels = {
-    tr: {
-        heading: "Gizlilik Politikası",
-        subtitle: gameName
-    },
-    en: {
-        heading: "Privacy Policy",
-        subtitle: gameName
-    },
-    de: {
-        heading: "Datenschutzerklärung",
-        subtitle: gameName
-    }
-};
-
-function switchLang(lang) {
-    if (!labels[lang]) lang = "tr";
-
-    document.querySelectorAll(".container").forEach(el =>
-        el.classList.toggle("active", el.id === lang)
-    );
-
-    document.querySelectorAll(".lang-switch button").forEach(el =>
-        el.setAttribute(
-            "aria-pressed",
-            String(el.dataset.lang === lang)
-        )
-    );
-
-    document.documentElement.lang = lang;
-
-    document.getElementById("page-title").textContent =
-        labels[lang].heading;
-
-    document.getElementById("page-subtitle").textContent =
-        labels[lang].subtitle;
-
-    document.title = gameName + " | " + labels[lang].heading;
-
-    try {
-        localStorage.setItem(storageKey, lang);
-    } catch (e) {}
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-    let saved;
-
-    try {
-        saved = localStorage.getItem(storageKey);
-    } catch (e) {}
-
-    const browser = (navigator.language || "tr")
-        .slice(0, 2)
-        .toLowerCase();
-
-    switchLang(
-        saved || (["tr", "en", "de"].includes(browser) ? browser : "en")
-    );
-});
-</script>
-
 </head>
-
 <body>
-
-<header>
-
-    <h1 id="page-title">Gizlilik Politikası</h1>
-
-    <p id="page-subtitle" class="subtitle">
-        Son Fener: Idle RPG
-    </p>
-
-    <nav class="lang-switch" aria-label="Language / Dil / Sprache">
-
-        <button type="button"
-                data-lang="tr"
-                onclick="switchLang('tr')"
-                aria-pressed="true">
-            Türkçe
-        </button>
-
-        <button type="button"
-                data-lang="en"
-                onclick="switchLang('en')"
-                aria-pressed="false">
-            English
-        </button>
-
-        <button type="button"
-                data-lang="de"
-                onclick="switchLang('de')"
-                aria-pressed="false">
-            Deutsch
-        </button>
-
-    </nav>
-
-</header>
-
 <main>
-
-<!-- TÜRKÇE -->
-
-<section id="tr" class="container active" lang="tr">
-
-    <h2>Yürürlük Tarihi: 18 Aralık 2026</h2>
-
-    <p>
-        Bu Gizlilik Politikası, Anıl Demir tarafından geliştirilen
-        <strong>Son Fener: Idle RPG</strong> adlı mobil oyun için
-        geçerlidir.
-    </p>
-
-    <h2>Toplanan Bilgiler</h2>
-
-    <p>
-        Son Fener: Idle RPG, geliştirici tarafından doğrudan kişisel
-        bilgi toplanmasını gerektirmeyecek şekilde tasarlanmıştır.
-        Oyun, kullanıcı hesabı oluşturulmasını veya ad, e-posta
-        adresi ya da telefon numarası verilmesini istemez.
-    </p>
-
-    <h2>Oyun Verileri</h2>
-
-    <p>
-        Karakter gelişimi, oyuncu seviyesi, deneyim puanları,
-        oyun içi para birimleri, envanter, ekipmanlar, görevler,
-        savaş ilerlemesi, açılan içerikler, çevrimdışı ilerleme,
-        dil tercihleri ve diğer oyun ayarları cihaz üzerinde
-        yerel olarak saklanabilir.
-    </p>
-
-    <p>
-        Bu veriler oyunun çalışması, ilerlemenizin korunması ve
-        kaldığınız yerden devam edebilmeniz için kullanılır.
-        Bu veriler geliştiricinin sunucularına gönderilmez.
-    </p>
-
-    <h2>İnternet Bağlantısı ve Harici Bağlantılar</h2>
-
-    <p>
-        Oyunun temel oynanış deneyimi internet bağlantısı
-        gerektirmez. Oyunda App Store sayfalarını açan bağlantılar
-        bulunması durumunda, bu bağlantıları kullandığınızda
-        Apple'ın gizlilik politikası ve kullanım koşulları
-        geçerli olabilir.
-    </p>
-
-    <h2>Uygulama İçi Satın Alımlar</h2>
-
-    <p>
-        Bu politika, oyun içi satın alma veya ödeme özelliği
-        bulunduğunu varsaymaz. Oyuna ileride gerçek parayla
-        satın alma özelliği eklenirse ilgili ödeme işlemleri
-        ve veri uygulamaları bu politikada açıklanacaktır.
-    </p>
-
-    <h2>Üçüncü Taraf Hizmetler</h2>
-
-    <p>
-        Oyun, geliştirici tarafından entegre edilmiş üçüncü taraf
-        reklam, kullanıcı izleme veya analiz hizmetleri içermeyecek
-        şekilde tasarlanmıştır. App Store gibi Apple hizmetlerine
-        yönlendirme yapılırsa, Apple'ın kendi veri işleme
-        uygulamaları geçerli olabilir.
-    </p>
-
-    <h2>Veri Paylaşımı ve Takip</h2>
-
-    <p>
-        Geliştirici, oyun aracılığıyla kişisel verileri satmaz
-        veya hedefli reklam amacıyla kullanıcıları uygulamalar
-        ve web siteleri arasında takip etmez.
-    </p>
-
-    <h2>Çocukların Gizliliği</h2>
-
-    <p>
-        Oyun, çocuklardan veya diğer kullanıcılardan bilerek
-        kişisel bilgi talep etmez.
-    </p>
-
-    <h2>Veri Güvenliği ve Silme</h2>
-
-    <p>
-        Yerel oyun kayıtlarının korunması, cihazın güvenlik
-        ayarlarına da bağlıdır. Oyunun kaldırılması yerel
-        kayıtların, karakter gelişiminin ve oyun ilerlemesinin
-        silinmesine neden olabilir; ancak cihaz yedekleri
-        ayrı şekilde saklanabilir.
-    </p>
-
-    <p>
-        Geliştiriciye gönderilmeyen yerel oyun verilerine
-        geliştirici tarafından erişilemez.
-    </p>
-
-    <h2>Politika Değişiklikleri</h2>
-
-    <p>
-        Bu politika, oyunun özellikleri veya geçerli yasal
-        gereklilikler değiştiğinde güncellenebilir.
-        Güncel metin bu sayfada yayımlanır.
-    </p>
-
-    <h2>İletişim</h2>
-
-    <p>
-        Gizlilikle ilgili sorularınız için:
-        <a href="mailto:anildemir4793@gmail.com">
-            anildemir4793@gmail.com
-        </a>
-    </p>
-
-</section>
-
-<!-- ENGLISH -->
-
-<section id="en" class="container" lang="en">
-
-    <h2>Effective Date: December 18, 2026</h2>
-
-    <p>
-        This Privacy Policy applies to
-        <strong>Son Fener: Idle RPG</strong>,
-        a mobile game developed by Anıl Demir.
-    </p>
-
-    <h2>Information We Collect</h2>
-
-    <p>
-        Son Fener: Idle RPG is designed not to require the
-        developer to collect personal information directly.
-        The game does not require users to create an account
-        or provide a name, email address, or phone number.
-    </p>
-
-    <h2>Game Data</h2>
-
-    <p>
-        Character progression, player levels, experience points,
-        in-game currencies, inventory, equipment, quests,
-        combat progress, unlocked content, offline progression,
-        language preferences, and other game settings may be
-        stored locally on your device.
-    </p>
-
-    <p>
-        This information is used to operate the game, preserve
-        your progress, and allow you to continue playing.
-        It is not transmitted to the developer's servers.
-    </p>
-
-    <h2>Internet Connection and External Links</h2>
-
-    <p>
-        The core gameplay experience does not require an
-        internet connection. If the game includes links to
-        App Store pages, Apple's privacy policy and terms
-        of use may apply when you use those links.
-    </p>
-
-    <h2>In-App Purchases</h2>
-
-    <p>
-        This policy does not assume that the game offers
-        in-app purchases or payment features. If real-money
-        purchases are added in the future, this policy will
-        be updated to describe the relevant payment processing
-        and data practices.
-    </p>
-
-    <h2>Third-Party Services</h2>
-
-    <p>
-        The game is designed without developer-integrated
-        third-party advertising, user tracking, or analytics
-        services. If you open an Apple service such as the
-        App Store, Apple's own data practices may apply.
-    </p>
-
-    <h2>Data Sharing and Tracking</h2>
-
-    <p>
-        The developer does not sell personal information
-        through the game or track users across apps and
-        websites for targeted advertising.
-    </p>
-
-    <h2>Children's Privacy</h2>
-
-    <p>
-        The game does not knowingly request personal
-        information from children or other users.
-    </p>
-
-    <h2>Data Security and Deletion</h2>
-
-    <p>
-        Protecting locally stored game data also depends on
-        your device's security settings. Uninstalling the game
-        may delete local saves, character progression, and
-        gameplay progress, although device backups may
-        retain copies.
-    </p>
-
-    <p>
-        The developer cannot access local game data that
-        has not been transmitted.
-    </p>
-
-    <h2>Changes to This Policy</h2>
-
-    <p>
-        This policy may be updated when game features or
-        applicable legal requirements change. The current
-        version will be published on this page.
-    </p>
-
-    <h2>Contact</h2>
-
-    <p>
-        For privacy-related questions, contact:
-        <a href="mailto:anildemir4793@gmail.com">
-            anildemir4793@gmail.com
-        </a>
-    </p>
-
-</section>
-
-<!-- DEUTSCH -->
-
-<section id="de" class="container" lang="de">
-
-    <h2>Gültig ab: 18. Dezember 2026</h2>
-
-    <p>
-        Diese Datenschutzerklärung gilt für
-        <strong>Son Fener: Idle RPG</strong>,
-        ein von Anıl Demir entwickeltes Mobilspiel.
-    </p>
-
-    <h2>Welche Informationen wir erfassen</h2>
-
-    <p>
-        Son Fener: Idle RPG ist so konzipiert, dass der
-        Entwickler keine personenbezogenen Daten direkt
-        erheben muss. Für das Spiel sind weder die Erstellung
-        eines Benutzerkontos noch die Angabe von Name,
-        E-Mail-Adresse oder Telefonnummer erforderlich.
-    </p>
-
-    <h2>Spieldaten</h2>
-
-    <p>
-        Charakterentwicklung, Spielerstufen, Erfahrungspunkte,
-        Spielwährungen, Inventar, Ausrüstung, Aufgaben,
-        Kampffortschritte, freigeschaltete Inhalte,
-        Offline-Fortschritte, Spracheinstellungen und weitere
-        Spieleinstellungen können lokal auf Ihrem Gerät
-        gespeichert werden.
-    </p>
-
-    <p>
-        Diese Daten dienen dem Spielbetrieb, der Speicherung
-        Ihres Fortschritts und der Fortsetzung des Spiels.
-        Sie werden nicht an Server des Entwicklers übertragen.
-    </p>
-
-    <h2>Internetverbindung und externe Links</h2>
-
-    <p>
-        Für das grundlegende Spielerlebnis ist keine
-        Internetverbindung erforderlich. Falls das Spiel
-        Links zu Seiten im App Store enthält, können bei
-        deren Nutzung die Datenschutzbestimmungen und
-        Nutzungsbedingungen von Apple gelten.
-    </p>
-
-    <h2>In-App-Käufe</h2>
-
-    <p>
-        Diese Erklärung setzt nicht voraus, dass das Spiel
-        In-App-Käufe oder Zahlungsfunktionen anbietet.
-        Sollten künftig Käufe mit echtem Geld hinzugefügt
-        werden, wird diese Erklärung um Angaben zur
-        Zahlungsabwicklung und zur entsprechenden
-        Datenverarbeitung ergänzt.
-    </p>
-
-    <h2>Dienste von Drittanbietern</h2>
-
-    <p>
-        Das Spiel ist so konzipiert, dass keine vom Entwickler
-        integrierten Dienste von Drittanbietern für Werbung,
-        Nutzerverfolgung oder Analysen eingesetzt werden.
-        Beim Öffnen von Apple-Diensten wie dem App Store
-        können die Datenschutzpraktiken von Apple gelten.
-    </p>
-
-    <h2>Datenweitergabe und Tracking</h2>
-
-    <p>
-        Der Entwickler verkauft über das Spiel keine
-        personenbezogenen Daten und verfolgt Nutzer nicht
-        app- oder websiteübergreifend für zielgerichtete
-        Werbung.
-    </p>
-
-    <h2>Datenschutz von Kindern</h2>
-
-    <p>
-        Das Spiel fordert wissentlich weder von Kindern
-        noch von anderen Nutzern personenbezogene Daten an.
-    </p>
-
-    <h2>Datensicherheit und Löschung</h2>
-
-    <p>
-        Der Schutz lokal gespeicherter Spieldaten hängt
-        auch von den Sicherheitseinstellungen Ihres Geräts ab.
-        Bei der Deinstallation können lokale Spielstände,
-        Charakterentwicklungen und Spielfortschritte gelöscht
-        werden. Gerätesicherungen können jedoch Kopien
-        enthalten.
-    </p>
-
-    <p>
-        Der Entwickler kann nicht auf lokale Spieldaten
-        zugreifen, die nicht übertragen wurden.
-    </p>
-
-    <h2>Änderungen dieser Datenschutzerklärung</h2>
-
-    <p>
-        Diese Erklärung kann aktualisiert werden, wenn sich
-        Spielfunktionen oder geltende gesetzliche Anforderungen
-        ändern. Die jeweils aktuelle Fassung wird auf dieser
-        Seite veröffentlicht.
-    </p>
-
-    <h2>Kontakt</h2>
-
-    <p>
-        Bei Fragen zum Datenschutz kontaktieren Sie uns unter:
-        <a href="mailto:anildemir4793@gmail.com">
-            anildemir4793@gmail.com
-        </a>
-    </p>
-
-</section>
-
+<input class="switch" type="radio" name="language" id="tr" aria-label="Türkçe" checked>
+<input class="switch" type="radio" name="language" id="en" aria-label="English" lang="en">
+<div class="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" width="36" height="36"><rect x="1" y="1" width="34" height="34" rx="11" fill="#086252"/><path d="M18 6.8c2.8 2 6.2 3.2 9 3.9v6.8c0 5-3.9 9.2-9 11.6-5-2.4-9-6.6-9-11.6v-6.8c3-.7 6.4-1.9 9-3.9Z" stroke="#c6f8e8" stroke-width="2"/><path d="m14 18 2.7 2.7 5.4-5.5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anıl Demir</span></div>
+  <div class="langs"><label for="tr">Türkçe</label><label for="en" lang="en">English</label></div>
+</div>
+<article class="tr" lang="tr">
+<header><div class="game">Son Fener: Idle RPG</div><h1>Gizlilik Politikası</h1><div class="date">Yürürlük tarihi &nbsp;·&nbsp; <time datetime="2026-12-27">27 Aralık 2026</time></div></header>
+<p class="intro">Bu sayfa, Anıl Demir tarafından geliştirilen <strong>Son Fener: Idle RPG</strong> oyununda hangi bilgilerin nasıl kullanıldığını ve tercihlerinizi nasıl yönetebileceğinizi açıklar.</p>
+<section><div class="num" aria-hidden="true">01</div><div><h2>Oyun verileri</h2><p>İlerlemenizi sürdürebilmeniz için oyun kayıtlarınız ve tercihleriniz cihazınızda saklanır. Oyunu yeniden açtığınızda bu bilgilerle kaldığınız yerden devam edebilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">02</div><div><h2>Reklam ölçümü ve Meta</h2><p>iOS takip izni verdiğinizde, reklamların oyunun yüklenmesine ve açılmasına katkısını ölçmek için Meta SDK’yı kullanırız. Cihazın reklam kimliği, uygulama ve cihaz bilgileri, yükleme ve açılış olayları Meta ile paylaşılabilir.</p><p>Diğer Oyunlar bağlantısını açtığınızda bu etkileşimi de Meta’ya iletebiliriz.</p><p>Meta, bu bilgileri reklam ölçümü için diğer uygulama ve sitelerden aldığı bilgilerle eşleştirebilir. SDK ayrıca işlevsellik ve analiz için teknik bilgiler ve çökme kayıtları işleyebilir. Ayrıntılar için <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/privacy/policy/">Meta Gizlilik Politikası</a> sayfasına bakabilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">03</div><div><h2>Takip tercihiniz</h2><p>Takibe izin vermeseniz de oynayabilirsiniz. Uygulama bu durumda Meta üzerinden reklam takibini başlatmaz. Kararınızı istediğiniz zaman iPhone’da <strong>Ayarlar → Gizlilik ve Güvenlik → Takip</strong> bölümünden değiştirebilirsiniz. İzni geri çekmeniz bundan sonraki takibi durdurur. Önceki kayıtlar için aşağıdaki silme yolunu kullanabilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">04</div><div><h2>Game Center</h2><p>Game Center’ı kullanırsanız Apple, oyuncu kimliğinizi, takma adınızı ve puanlarınızı işleyebilir. Oyun, sıralamayı göstermek için puanınızı Apple’a gönderebilir. Profil görünürlüğünüzü Game Center ayarlarından yönetebilirsiniz. <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center ve Gizlilik</a> sayfasında daha fazla bilgi bulabilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">05</div><div><h2>Uygulama içi satın almalar</h2><p>İsteğe bağlı satın alımların ödemelerini Apple, App Store üzerinden işler. Oyun, satın aldığınız içeriği teslim etmek ve aynı işlemi iki kez uygulamamak için ürün ve işlem numaralarını kullanabilir. Kart veya banka bilgilerinize erişmeyiz. Ayrıntılar için <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store ve Gizlilik</a> sayfasına bakabilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">06</div><div><h2>Diğer oyunlara bağlantılar</h2><p>Diğer Oyunlar bağlantısı sizi App Store’a götürür. Mağazadaki işlemleriniz için <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/en-ww/">Apple Gizlilik Politikası</a> geçerlidir.</p></div></section>
+<section id="silme"><div class="num" aria-hidden="true">07</div><div><h2>Veri saklama ve silme</h2><p>Yerel kayıtlar, oyun bunları güncelleyene veya siz silene kadar cihazda kalır. Uygulamayı verileriyle birlikte silmek cihazdaki kayıtları kaldırır. Bu işlem ilerlemenizin kaybolmasına yol açabilir. Yedekler ve diğer hizmetlerdeki kayıtlar ayrı yönetilir.</p><p>Apple ve Meta, kendi hizmetlerindeki verileri ilgili gizlilik politikalarında belirtilen amaçlara ve saklama koşullarına göre işler. Bize ilettiğiniz talepleri yanıtlamak için e-posta adresinizi ve mesajınızı kullanırız. Yazışmaları talebinizi sonuçlandırmak ve varsa yasal yükümlülüklerimizi yerine getirmek için gerekli süreyle saklarız.</p><p>Erişim, düzeltme veya silme talebiniz için <a href="mailto:anildemir4793@gmail.com">anildemir4793@gmail.com</a> adresine oyunun adını ve talebinizi yazın. Kart numarası ya da parola göndermeyin. Taleplerinizi bizim kontrolümüzdeki veriler için değerlendiririz. Başka bir hizmetin yönettiği kayıtlar için ilgili sağlayıcının gizlilik araçlarını da kullanabilirsiniz.</p></div></section>
+<section><div class="num" aria-hidden="true">08</div><div><h2>Çocukların gizliliği</h2><p>Bir çocuğa ait kişisel bilgilerin uygunsuz şekilde işlendiğini düşünüyorsanız lütfen bizimle iletişime geçin. Konuyu inceleyip gerekli adımları atarız.</p></div></section>
+<section><div class="num" aria-hidden="true">09</div><div><h2>Değişiklikler ve iletişim</h2><p>Bu politikayı oyun veya kullandığımız hizmetler değiştikçe güncelleyebiliriz. Güncel sürümü ve yürürlük tarihini bu sayfada bulabilirsiniz.</p><p>Anıl Demir &nbsp;·&nbsp; <a href="mailto:anildemir4793@gmail.com">anildemir4793@gmail.com</a></p></div></section>
+</article>
+<article class="en" lang="en">
+<header><div class="game">Son Fener: Idle RPG</div><h1>Privacy Policy</h1><div class="date">Effective date &nbsp;·&nbsp; <time datetime="2026-12-27">December 27, 2026</time></div></header>
+<p class="intro">This page describes how <strong>Son Fener: Idle RPG</strong>, developed by Anıl Demir, uses information and how you can manage your choices.</p>
+<section><div class="num" aria-hidden="true">01</div><div><h2>Game data</h2><p>The game stores your progress and preferences on your device so you can continue where you left off the next time you play.</p></div></section>
+<section><div class="num" aria-hidden="true">02</div><div><h2>Ad measurement and Meta</h2><p>If you allow tracking in iOS, we use the Meta SDK to measure how ads contribute to installs and app launches. We may share your device’s advertising identifier, app and device information, and install and launch events with Meta.</p><p>When you open the Other Games link, we may also send that interaction to Meta.</p><p>Meta may match these details with information from other apps and websites for ad measurement. The SDK may also process technical information and crash reports for functionality and analytics. See the <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/privacy/policy/">Meta Privacy Policy</a> for details.</p></div></section>
+<section><div class="num" aria-hidden="true">03</div><div><h2>Your tracking choice</h2><p>You can play without allowing tracking. In that case, the app does not start ad tracking through Meta. You can change your choice at any time in <strong>Settings → Privacy &amp; Security → Tracking</strong> on your iPhone. Withdrawing permission stops future tracking. To request deletion of earlier data, see the instructions below.</p></div></section>
+<section><div class="num" aria-hidden="true">04</div><div><h2>Game Center</h2><p>If you use Game Center, Apple may process your player identifier, nickname and scores. The game may send your score to Apple for the leaderboard. You can manage profile visibility in Game Center settings. See <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/data/en/game-center/">Game Center & Privacy</a> for more information.</p></div></section>
+<section><div class="num" aria-hidden="true">05</div><div><h2>In-app purchases</h2><p>Apple processes payments for optional in-app purchases through the App Store. The game may use product and transaction IDs to deliver what you bought and prevent duplicate credits. We do not have access to your card or bank details. See <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/data/en/app-store/">App Store & Privacy</a> for more information.</p></div></section>
+<section><div class="num" aria-hidden="true">06</div><div><h2>Links to other games</h2><p>The Other Games link takes you to the App Store. Your activity there is covered by the <a target="_blank" rel="noopener noreferrer" href="https://www.apple.com/legal/privacy/en-ww/">Apple Privacy Policy</a>.</p></div></section>
+<section id="deletion"><div class="num" aria-hidden="true">07</div><div><h2>Retention and deletion</h2><p>Local records remain on your device until the game replaces them or you delete them. Deleting the app and its data removes local records and may erase your progress. Backups and records held by other services are managed separately.</p><p>Apple and Meta process information held by their respective services under their own privacy and retention policies. We use your email address and message to answer requests. We keep correspondence for as long as needed to handle your request and meet any legal obligations.</p><p>To request access, correction or deletion, email <a href="mailto:anildemir4793@gmail.com">anildemir4793@gmail.com</a> with the game’s name and your request. Please do not send card numbers or passwords. We handle requests for information under our control. For records managed by another service, you can also use that provider’s privacy tools.</p></div></section>
+<section><div class="num" aria-hidden="true">08</div><div><h2>Children’s privacy</h2><p>If you believe a child’s personal information has been handled inappropriately, please contact us so that we can investigate and take appropriate action.</p></div></section>
+<section><div class="num" aria-hidden="true">09</div><div><h2>Changes and contact</h2><p>We may update this policy as the game or the services we use change. You can find the current version and its effective date on this page.</p><p>Anıl Demir &nbsp;·&nbsp; <a href="mailto:anildemir4793@gmail.com">anildemir4793@gmail.com</a></p></div></section>
+</article>
 </main>
-
-<footer>
-    © 2026 Anıl Demir · Son Fener: Idle RPG
-</footer>
-
 </body>
 </html>
